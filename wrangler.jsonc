@@ -1,0 +1,13 @@
+// Cloudflare Workers 靜態網站設定（2026-11-11 從 Zeabur 搬來，網址 power.mrstan.net）
+// Cloudflare 連 GitHub 後，每次 push 到 main 會自動：npm install → npm run build → npx wrangler deploy
+// 每月 5 日的資料更新 workflow commit 後也會觸發重新部署
+// 網站用一般網址路由（/country/TWN 這種），所以找不到的路徑一律回 index.html，交給前端路由處理
+// （取代舊的 vercel.json；資料檔讀取失敗時 src/lib/data.ts 仍會丟錯，頁面照常顯示錯誤訊息）
+{
+  "name": "power-atlas",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
