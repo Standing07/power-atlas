@@ -3,28 +3,19 @@
   "countries": {
     "IRL": [
       {
-        "text": {
-          "zh": "愛爾蘭是全球資料中心用電佔比最高的國家：資料中心用掉全國 22% 的電（2024，官方統計），已超過全國都市家庭用電總和（18%）；2015 年時佔比僅 5%。",
-          "en": "Ireland has the world's highest data-center electricity share: data centers used 22% of national electricity in 2024 (official statistics) — more than all urban households combined (18%) — up from just 5% in 2015."
-        },
-        "source": { "label": "愛爾蘭中央統計局 CSO（2025）", "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2024/keyfindings/" }
+        "text": { "zh": "愛爾蘭是資料中心用電占比極高的國家：2025 年資料中心用掉全國 23% 的電（官方統計），超過所有都市家庭的 18%；2015 年時只有 5%。", "en": "Ireland has one of the world’s highest data-center shares: 23% of national electricity in 2025 (official statistics), more than all urban households (18%), up from 5% in 2015." },
+        "source": { "label": "愛爾蘭中央統計局 CSO（2026.07）", "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/" }
       }
     ],
     "USA": [
       {
-        "text": {
-          "zh": "資料中心是美國最大的單一用電族群之一：2023 年約用掉全美 4% 的電。Google 與微軟等雲端巨頭「自身」用電已連續兩年成長超過 25%——注意這是單一企業的成長率，全美整體需求年增約 2%，兩者並不衝突。",
-          "en": "Data centers are one of America's biggest single power-user groups, using ~4% of US electricity in 2023. Cloud giants like Google and Microsoft have grown their own usage by 25%+ for two straight years — a company-level rate; national demand grows ~2% a year, so the two figures are consistent."
-        },
-        "source": { "label": "EIA / Yahoo Finance", "url": "https://www.eia.gov/energyexplained/electricity/use-of-electricity.php" }
+        "text": { "zh": "資料中心是美國成長最快的用電族群。Google 2025 年用電年增 37%、Meta 增 35%、微軟（FY2025）增 24%。這是單一企業的成長率，全美整體需求年增約 2%。", "en": "Data centers are America’s fastest-growing load. In 2025 Google’s electricity use rose 37%, Meta’s 35% and Microsoft’s 24% (FY2025). These are company-level rates; national demand grows about 2% a year." },
+        "source": { "label": "Google / Meta / Microsoft 2026 年報告", "url": "https://sustainability.google/files/google-2026-environmental-report.pdf" }
       }
     ],
     "KOR": [
       {
-        "text": {
-          "zh": "韓國的電力被出口製造業大戶主導：三星電子＋SK 海力士兩家的用電量，就超過全韓國風力＋太陽能的發電總和；前八大出口企業 2020 年合計用電 84.9 TWh（約佔全國 15%）。",
-          "en": "Korea's power use is dominated by big exporters: Samsung Electronics and SK Hynix together use more electricity than all of Korea's wind and solar generate; the eight biggest exporters used 84.9 TWh in 2020 (~15% of national demand)."
-        },
+        "text": { "zh": "韓國的電力被出口製造業大戶主導：三星電子＋SK 海力士兩家的用電量，就超過全韓國風力＋太陽能的發電總和；前八大出口企業 2020 年合計用電 84.9 TWh（約佔全國 15%）。", "en": "Korea's power use is dominated by big exporters: Samsung Electronics and SK Hynix together use more electricity than all of Korea's wind and solar generate; the eight biggest exporters used 84.9 TWh in 2020 (~15% of national demand)." },
         "source": { "label": "Ember（2023）", "url": "https://ember-energy.org/latest-insights/south-koreas-lack-of-wind-and-solar-hinders-exporters/" }
       }
     ]

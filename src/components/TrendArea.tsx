@@ -18,14 +18,14 @@ export default function TrendArea({ series, className = 'h-80 w-full' }: { serie
         confine: true,
         valueFormatter: (v) => twhToHuman(typeof v === 'number' ? v : null, lang),
       },
-      legend: { bottom: 0, type: 'scroll', itemWidth: 12, itemHeight: 12, textStyle: { fontSize: 11, color: '#57534e' } },
+      legend: { bottom: 0, type: 'scroll', itemWidth: 12, itemHeight: 12, textStyle: { fontSize: 11, color: '#594934' } },
       grid: { left: 48, right: 16, top: 24, bottom: 48 },
-      xAxis: { type: 'category', data: years, axisLine: { lineStyle: { color: '#d6d3d1' } } },
+      xAxis: { type: 'category', data: years, axisLine: { lineStyle: { color: '#c6b18c' } } },
       yAxis: {
         type: 'value',
         name: 'TWh',
-        nameTextStyle: { color: '#a8a29e' },
-        splitLine: { lineStyle: { color: '#f5f5f4' } },
+        nameTextStyle: { color: '#806c50' },
+        splitLine: { lineStyle: { color: '#ebdfc6' } },
       },
       series: TREND_KEYS.map((key) => ({
         name: t(ENERGY_LABEL_KEYS[key]),

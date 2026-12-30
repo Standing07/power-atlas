@@ -3,18 +3,18 @@ import type { TKey } from '../i18n'
 
 /** 全站固定的能源配色（親民原則：同一種能源在任何圖表都是同一個顏色） */
 export const ENERGY_COLORS: Record<string, string> = {
-  coal: '#57534e', // 煤＝深灰
-  gas: '#f97316', // 天然氣＝橘
-  oil: '#a16207', // 石油＝棕
-  nuclear: '#8b5cf6', // 核能＝紫
-  hydro: '#2563eb', // 水力＝深藍
-  wind: '#38bdf8', // 風力＝天藍
-  windOnshore: '#38bdf8', // 陸域風電＝天藍
-  windOffshore: '#0d9488', // 離岸風電＝藍綠
-  solar: '#eab308', // 太陽能＝黃
-  geothermal: '#c2410c', // 地熱＝磚紅
-  biofuel: '#16a34a', // 生質能＝綠
-  otherRenewables: '#65a30d', // 其他再生＝橄欖綠
+  coal: '#4b4037', // 煤＝炭褐
+  gas: '#d47a3a', // 天然氣＝陶土橘
+  oil: '#8a5c2a', // 石油＝棕
+  nuclear: '#87597d', // 核能＝莓紫
+  hydro: '#2f6079', // 水力＝深水藍
+  wind: '#7fb0b3', // 風力＝淺水青
+  windOnshore: '#7fb0b3', // 陸域風電＝淺水青
+  windOffshore: '#3f8076', // 離岸風電＝深青
+  solar: '#e0ae35', // 太陽能＝麥黃
+  geothermal: '#a4402a', // 地熱＝磚紅
+  biofuel: '#5b7a35', // 生質能＝苔綠
+  otherRenewables: '#9aa352', // 其他再生＝嫩葉綠
 }
 
 export const ENERGY_LABEL_KEYS: Record<string, TKey> = {

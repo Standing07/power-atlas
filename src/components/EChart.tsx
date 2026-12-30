@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 import * as echarts from 'echarts'
 
+// 圖表文字跟網頁同一套字體
+const TEXT = { fontFamily: "Iansui, 'Noto Sans TC', 'PingFang TC', sans-serif" }
+
 interface Props {
   option: echarts.EChartsOption
   className?: string
@@ -23,9 +26,12 @@ export default function EChart({ option, className, notMerge = false, onClick, o
     chart.on('click', (params) => onClickRef.current?.(params))
     const resize = () => chart.resize()
     window.addEventListener('resize', resize)
+    // 中文字體分段下載，canvas 不會自己重畫：每批字體到了就重畫一次
+    document.fonts?.addEventListener('loadingdone', resize)
     onReady?.(chart)
     return () => {
       window.removeEventListener('resize', resize)
+      document.fonts?.removeEventListener('loadingdone', resize)
       chart.dispose()
       chartRef.current = null
     }
@@ -35,7 +41,7 @@ export default function EChart({ option, className, notMerge = false, onClick, o
   useEffect(() => {
     // try/catch：圖表設定異常時只記錄錯誤，不讓整頁崩潰
     try {
-      chartRef.current?.setOption(option, { notMerge })
+      chartRef.current?.setOption({ textStyle: TEXT, ...option }, { notMerge })
     } catch (err) {
       console.error('EChart setOption failed:', err)
     }

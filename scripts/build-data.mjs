@@ -3,7 +3,8 @@
  * 資料管線：下載 → 清洗 → 驗證 → 產出靜態 JSON
  *
  * 來源：
- *  - OWID energy dataset (CC-BY, 底層為 Ember + Energy Institute)
+ *  - Ember 年度電力資料（CC BY 4.0）：發電量、各能源佔比、碳強度、用電量、淨進口
+ *  - OWID energy dataset (CC-BY, 底層為 Ember + Energy Institute)：Ember 沒有的早年數字、一次能源與自給率
  *  - IRENA 統計 API（地熱、離岸/陸域風電拆分）
  *  - world-atlas (Natural Earth) 地圖圖資
  *
@@ -30,6 +31,9 @@ const STAGE = path.join(ROOT, 'scripts', '.stage') // 先寫到暫存區，全�
 const FORCE = process.argv.includes('--force')
 
 const OWID_URL = 'https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv'
+// 直接讀 Ember，不等 OWID 轉載：2026-12-30 核對發現 OWID 落後好幾次修訂，
+// 泰國、奈及利亞、菲律賓的低碳佔比差到 4–5 個百分點，印尼、沙烏地停在前一年。
+const EMBER_URL = 'https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv'
 const ATLAS_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json'
 const IRENA_URL =
   'https://pxweb.irena.org/api/v1/en/IRENASTAT/Power%20Capacity%20and%20Generation/Country_ELECGEN_2025_H2_v-PX%201.px'
@@ -219,6 +223,88 @@ async function loadOwid() {
   }
   console.log(`  ✓ OWID：${rows.size} 個國家/地區（含世界彙總）`)
   return rows
+}
+
+// ---------------------------------------------------------------- Ember：覆蓋電力欄位
+
+// Ember 的能源別 → [發電量欄位, 佔比欄位]（沿用 OWID 欄名；OWID 的 oil 就是 Ember 的 Other fossil）
+const EMBER_SOURCES = {
+  Coal: ['coal_electricity', 'coal_share_elec'],
+  Gas: ['gas_electricity', 'gas_share_elec'],
+  'Other fossil': ['oil_electricity', 'oil_share_elec'],
+  Nuclear: ['nuclear_electricity', 'nuclear_share_elec'],
+  Hydro: ['hydro_electricity', 'hydro_share_elec'],
+  Wind: ['wind_electricity', 'wind_share_elec'],
+  Solar: ['solar_electricity', 'solar_share_elec'],
+  Bioenergy: ['biofuel_electricity', 'biofuel_share_elec'],
+  'Other renewables': ['other_renewable_exc_biofuel_electricity', 'other_renewables_share_elec_exc_biofuel'],
+  Clean: [null, 'low_carbon_share_elec'],
+  Renewables: [null, 'renewables_share_elec'],
+  Fossil: [null, 'fossil_share_elec'],
+}
+
+/** 用 Ember 最新檔覆蓋 OWID 的電力欄位。抓不到就丟錯，保留舊資料，不默默退回較舊的數字。 */
+async function overlayEmber(rows) {
+  const res = await fetch(EMBER_URL)
+  if (!res.ok) throw new Error(`Ember 下載失敗：HTTP ${res.status}`)
+  const lines = (await res.text()).split(/\r?\n/)
+  const idx = Object.fromEntries(parseCsvLine(lines[0]).map((h, i) => [h, i]))
+  for (const col of ['Area', 'ISO 3 code', 'Year', 'Electricity source', 'Generation (TWh)', 'Share of generation (%)', 'Emissions intensity (gCO2e/kWh)']) {
+    if (!(col in idx)) throw new Error(`驗證失敗：Ember 資料缺少欄位 ${col}（上游格式可能改變）`)
+  }
+  const num = (v) => (v === '' || v == null ? null : Number(v))
+  const ember = new Map() // iso3 -> year -> source -> {twh, share, intensity}
+  for (const line of lines.slice(1)) {
+    if (!line) continue
+    const c = parseCsvLine(line)
+    const iso = c[idx['ISO 3 code']] || (c[idx.Area] === 'World' ? 'WORLD' : c[idx.Area] === 'Kosovo' ? 'XKX' : null)
+    if (!iso) continue
+    if (!ember.has(iso)) ember.set(iso, new Map())
+    const years = ember.get(iso)
+    const y = Number(c[idx.Year])
+    if (!years.has(y)) years.set(y, {})
+    years.get(y)[c[idx['Electricity source']]] = {
+      twh: num(c[idx['Generation (TWh)']]),
+      share: num(c[idx['Share of generation (%)']]),
+      intensity: num(c[idx['Emissions intensity (gCO2e/kWh)']]),
+    }
+  }
+  let touched = 0
+  for (const [iso, list] of rows) {
+    const years = ember.get(iso)
+    if (!years) continue
+    const byYear = new Map(list.map((r) => [r.year, r]))
+    for (const [year, e] of years) {
+      const total = e['Total generation']
+      if (year < START_YEAR || !total?.twh) continue
+      let r = byYear.get(year)
+      if (!r) {
+        r = { year, name: list.at(-1).name }
+        for (const col of NUM_COLS) r[col] = null
+        list.push(r)
+        list.sort((a, b) => a.year - b.year)
+        byYear.set(year, r)
+      }
+      const demand = e.Demand?.twh ?? null
+      r.electricity_generation = total.twh
+      r.carbon_intensity_elec = total.intensity
+      r.electricity_demand = demand
+      r.net_elec_imports = e['Net imports']?.twh ?? r.net_elec_imports
+      r.net_elec_imports_share_demand = demand && r.net_elec_imports != null ? (r.net_elec_imports / demand) * 100 : null
+      // 少數國家（印尼、沙烏地等）的最新年還沒有人口數，沿用最近一年的人口估算人均
+      r.population ??= list.findLast((x) => x.year < year && x.population != null)?.population ?? null
+      r.electricity_demand_per_capita = demand && r.population ? (demand * 1e9) / r.population : null
+      for (const [src, [twhCol, shareCol]] of Object.entries(EMBER_SOURCES)) {
+        if (twhCol) r[twhCol] = e[src]?.twh ?? null
+        // 極小地區（例如蒙哲臘全年 0.012 TWh）上游四捨五入後加總會到 104%，換算回 100%
+        r[shareCol] = e[src]?.share == null ? null : (e[src].share / (total.share || 100)) * 100
+      }
+    }
+    list.sort((a, b) => a.year - b.year)
+    touched++
+  }
+  if (touched < 180) throw new Error(`驗證失敗：Ember 只對到 ${touched} 個國家（預期 >180）`)
+  console.log(`  ✓ Ember：覆蓋 ${touched} 個國家/地區的電力欄位`)
 }
 
 // ---------------------------------------------------------------- 整併
@@ -412,6 +498,7 @@ async function main() {
 
   console.log('[1/5] 下載與解析來源資料')
   const [owid, irena, geo] = await Promise.all([loadOwid(), loadIrena(), buildGeoJson()])
+  await overlayEmber(owid)
 
   console.log('[2/5] 整併各國時間序列')
   const index = []
@@ -477,6 +564,7 @@ async function main() {
     JSON.stringify({
       generated: new Date().toISOString().slice(0, 10),
       sources: {
+        electricity: 'Ember Yearly Electricity Data — CC BY 4.0',
         energy: 'Our World in Data (Ember; Energy Institute) — CC BY 4.0',
         windGeothermalSplit: 'IRENA Renewable Energy Statistics',
         map: 'Natural Earth (world-atlas)',

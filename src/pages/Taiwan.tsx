@@ -21,7 +21,7 @@ export default function Taiwan() {
     })
   }, [])
 
-  if (!data || !index) return <div className="py-24 text-center text-stone-400">{t('loading')}</div>
+  if (!data || !index) return <div className="py-24 text-stone-400">{t('loading')}</div>
 
   const entry = index.countries.find((c) => c.iso3 === 'TWN')
   const latest = [...data.series].reverse().find((p) => p.generation != null) ?? data.series.at(-1)!
@@ -29,7 +29,7 @@ export default function Taiwan() {
   return (
     <div>
       <div className="mt-8 rounded-3xl bg-gradient-to-r from-red-50 to-amber-50 px-6 py-4 text-sm font-medium text-red-700">
-        ⚠️ {t('tw_import_banner')}
+        {t('tw_import_banner')}
       </div>
       <CountryView data={data} entry={entry} latest={latest} index={index}>
         <SpotlightSection />
@@ -47,7 +47,7 @@ function SpotlightSection() {
 
   return (
     <section>
-      <h2 className="text-xl font-bold text-stone-900">🔦 {t('tw_spotlight_title')}</h2>
+      <h2 className="text-xl font-bold text-stone-900">{t('tw_spotlight_title')}</h2>
       <p className="mt-1 text-sm text-stone-500">{t('tw_spotlight_subtitle')}</p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {d.majorConsumers.map((m) => {
@@ -76,7 +76,7 @@ function SpotlightSection() {
               </div>
               {hh != null && (
                 <div className="mt-3 rounded-2xl bg-brand-50 px-4 py-2.5 text-sm font-semibold text-brand-700">
-                  🏠 {t('tw_household_equiv', { n: fmt(hh) })}
+                  {t('tw_household_equiv', { n: fmt(hh) })}
                   <InfoTip text={t('tw_household_basis')} />
                 </div>
               )}

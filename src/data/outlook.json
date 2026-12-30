@@ -2,117 +2,82 @@
   "_comment": "未來五年展望：國家專屬預測（國家頁）＋全球預測（首頁）。人工整理自 IEA Electricity 2026、Ember 等，附來源。",
   "global": [
     {
-      "text": {
-        "zh": "IEA 預測 2026–2030 年全球用電量每年成長約 3.6%——從 2025 年的 28,200 TWh 增至 2030 年的 33,600 TWh，等於每年新增約 1,100 TWh。主要動力：產業電氣化、電動車、空調、資料中心；新興經濟體貢獻近 80% 的成長。",
-        "en": "The IEA projects global electricity demand to grow ~3.6% a year over 2026–2030 — from 28,200 TWh (2025) to 33,600 TWh (2030), ~1,100 TWh added per year. Drivers: industrial electrification, EVs, cooling and data centers; emerging economies account for nearly 80% of the growth."
-      },
+      "text": { "zh": "IEA 年中更新：全球用電 2026 年成長 3.6%、2027 年 3.8%，比 2025 年的 3% 更快；再生能源占比將從 2025 年的 33% 升到 2027 年的 37%。", "en": "IEA mid-year update: global demand grows 3.6% in 2026 and 3.8% in 2027, up from 3% in 2025; renewables rise from 33% of generation in 2025 to 37% in 2027." },
+      "source": { "label": "IEA Electricity Mid-Year Update 2026", "url": "https://www.iea.org/news/global-electricity-demand-growth-set-to-accelerate-as-power-systems-adjust-to-recent-shocks" }
+    },
+    {
+      "text": { "zh": "IEA 預測 2026–2030 年全球用電量每年成長約 3.6%——從 2025 年的 28,200 TWh 增至 2030 年的 33,600 TWh，等於每年新增約 1,100 TWh。主要動力：產業電氣化、電動車、空調、資料中心；新興經濟體貢獻近 80% 的成長。", "en": "The IEA projects global electricity demand to grow ~3.6% a year over 2026–2030 — from 28,200 TWh (2025) to 33,600 TWh (2030), ~1,100 TWh added per year. Drivers: industrial electrification, EVs, cooling and data centers; emerging economies account for nearly 80% of the growth." },
       "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/executive-summary" }
     },
     {
-      "text": {
-        "zh": "供給端：太陽能與風力預計 2026 年雙雙超越核能，全球新增需求幾乎全由潔淨電力滿足；先進經濟體約四分之一的新增需求將來自資料中心。",
-        "en": "On the supply side, solar and wind are both expected to overtake nuclear in 2026, with clean power meeting nearly all global demand growth; in advanced economies about a quarter of new demand will come from data centers."
-      },
+      "text": { "zh": "供給端：太陽能與風力預計 2026 年雙雙超越核能，全球新增需求幾乎全由潔淨電力滿足；先進經濟體約四分之一的新增需求將來自資料中心。", "en": "On the supply side, solar and wind are both expected to overtake nuclear in 2026, with clean power meeting nearly all global demand growth; in advanced economies about a quarter of new demand will come from data centers." },
       "source": { "label": "Ember / IEA", "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/" }
     }
   ],
   "countries": {
     "USA": [
       {
-        "text": {
-          "zh": "IEA 預測美國用電量到 2030 年每年成長近 2%，其中約一半來自資料中心擴張；資料中心佔全美用電將從 2023 年的 4% 升至 2028 年的 7–12%。",
-          "en": "The IEA projects US demand to grow nearly 2% a year through 2030, with about half of the increase from data-center expansion; data centers' share of US electricity is set to rise from 4% (2023) to 7–12% by 2028."
-        },
+        "text": { "zh": "IEA 預測美國用電量到 2030 年每年成長近 2%，其中約一半來自資料中心擴張；資料中心佔全美用電將從 2023 年的 4% 升至 2028 年的 7–12%。", "en": "The IEA projects US demand to grow nearly 2% a year through 2030, with about half of the increase from data-center expansion; data centers' share of US electricity is set to rise from 4% (2023) to 7–12% by 2028." },
         "source": { "label": "IEA Electricity 2026 / EIA", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "CHN": [
       {
-        "text": {
-          "zh": "IEA 預測中國用電量 2026–2030 年每年成長 4.9%（前十年平均為 6.5%），仍將貢獻全球用電成長的近一半；同時潔淨電力成長已追上需求——2025 年化石發電十年來首度下降。",
-          "en": "The IEA projects China's demand to grow 4.9% a year over 2026–2030 (down from 6.5% the previous decade), still contributing nearly half of global growth — while clean power now outpaces demand (fossil generation fell in 2025 for the first time in a decade)."
-        },
+        "text": { "zh": "IEA 預測中國用電量 2026–2030 年每年成長 4.9%（前十年平均為 6.5%），仍將貢獻全球用電成長的近一半；同時潔淨電力成長已追上需求——2025 年化石發電十年來首度下降。", "en": "The IEA projects China's demand to grow 4.9% a year over 2026–2030 (down from 6.5% the previous decade), still contributing nearly half of global growth — while clean power now outpaces demand (fossil generation fell in 2025 for the first time in a decade)." },
         "source": { "label": "IEA Electricity 2026 / Ember", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "IND": [
       {
-        "text": {
-          "zh": "IEA 預測印度用電量 2026–2030 年每年成長 6.4%，是主要經濟體中最快；經濟成長與電氣化（空調、電動車）是主因。",
-          "en": "The IEA projects India's electricity demand to grow 6.4% a year over 2026–2030 — the fastest among major economies — on strong growth and electrification (cooling, EVs)."
-        },
+        "text": { "zh": "IEA 預測印度用電量 2026–2030 年每年成長 6.4%，是主要經濟體中最快；經濟成長與電氣化（空調、電動車）是主因。", "en": "The IEA projects India's electricity demand to grow 6.4% a year over 2026–2030 — the fastest among major economies — on strong growth and electrification (cooling, EVs)." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "TWN": [
       {
-        "text": {
-          "zh": "台電估計 2024–2030 年 AI（含資料中心）將累計新增約 1.85GW 用電；國科會預估 AI 算力中心從 2026 年 60MW 增至 2029 年 450MW（6.5 倍）。半導體先進製程擴廠是另一大成長動力。",
-          "en": "Taipower expects ~1.85 GW of cumulative new AI/data-center load during 2024–2030; the NSTC projects AI compute centers to grow from 60 MW (2026) to 450 MW (2029). Advanced-node fab expansion is the other major driver."
-        },
-        "source": { "label": "報導者 / 台電 / 國科會", "url": "https://www.twreporter.org/a/data-center-electricity-demand" }
+        "text": { "zh": "經濟部預估 2026–2035 年用電每年成長 2.5%，AI 與半導體是最大推力。台電估半導體用電從 2026 年約 520 億度，增至 2030 年 800 億度、2035 年 1,100 億度。", "en": "The MOEA projects demand growth of 2.5% a year over 2026–2035, led by AI and chips. Taipower sees semiconductor use rising from about 52 TWh in 2026 to 80 TWh in 2030 and 110 TWh in 2035." },
+        "source": { "label": "中央社 / 台電（2026.07）", "url": "https://www.cna.com.tw/news/afe/202607270168.aspx" }
       }
     ],
     "DEU": [
       {
-        "text": {
-          "zh": "德國所在的歐盟：IEA 預測 2026–2030 年用電量每年成長 2.3%——在多年停滯後重回成長，動力來自熱泵、電動車與資料中心。",
-          "en": "For the EU around Germany, the IEA projects demand to grow 2.3% a year over 2026–2030 — returning to growth after years of stagnation, driven by heat pumps, EVs and data centers."
-        },
+        "text": { "zh": "德國所在的歐盟：IEA 預測 2026–2030 年用電量每年成長 2.3%——在多年停滯後重回成長，動力來自熱泵、電動車與資料中心。", "en": "For the EU around Germany, the IEA projects demand to grow 2.3% a year over 2026–2030 — returning to growth after years of stagnation, driven by heat pumps, EVs and data centers." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "VNM": [
       {
-        "text": {
-          "zh": "IEA 預測東南亞（含越南）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一——製造業轉移與空調普及是主因。",
-          "en": "The IEA projects Southeast Asia's (incl. Vietnam) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide, on manufacturing relocation and air-conditioning uptake."
-        },
+        "text": { "zh": "IEA 預測東南亞（含越南）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一——製造業轉移與空調普及是主因。", "en": "The IEA projects Southeast Asia's (incl. Vietnam) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide, on manufacturing relocation and air-conditioning uptake." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "IDN": [
       {
-        "text": {
-          "zh": "IEA 預測東南亞（含印尼）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一。",
-          "en": "The IEA projects Southeast Asia's (incl. Indonesia) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide."
-        },
+        "text": { "zh": "IEA 預測東南亞（含印尼）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一。", "en": "The IEA projects Southeast Asia's (incl. Indonesia) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "THA": [
       {
-        "text": {
-          "zh": "IEA 預測東南亞（含泰國）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一。",
-          "en": "The IEA projects Southeast Asia's (incl. Thailand) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide."
-        },
+        "text": { "zh": "IEA 預測東南亞（含泰國）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一。", "en": "The IEA projects Southeast Asia's (incl. Thailand) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "MYS": [
       {
-        "text": {
-          "zh": "IEA 預測東南亞（含馬來西亞）用電量 2026–2030 年每年成長 5.3%；馬來西亞同時是東南亞資料中心建設最快的市場之一。",
-          "en": "The IEA projects Southeast Asia's (incl. Malaysia) demand to grow 5.3% a year over 2026–2030; Malaysia is also one of the region's fastest-growing data-center markets."
-        },
+        "text": { "zh": "IEA 預測東南亞（含馬來西亞）用電量 2026–2030 年每年成長 5.3%；馬來西亞同時是東南亞資料中心建設最快的市場之一。", "en": "The IEA projects Southeast Asia's (incl. Malaysia) demand to grow 5.3% a year over 2026–2030; Malaysia is also one of the region's fastest-growing data-center markets." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "PHL": [
       {
-        "text": {
-          "zh": "IEA 預測東南亞（含菲律賓）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一。",
-          "en": "The IEA projects Southeast Asia's (incl. the Philippines) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide."
-        },
+        "text": { "zh": "IEA 預測東南亞（含菲律賓）用電量 2026–2030 年每年成長 5.3%，是全球成長最快的地區之一。", "en": "The IEA projects Southeast Asia's (incl. the Philippines) electricity demand to grow 5.3% a year over 2026–2030 — among the fastest worldwide." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ],
     "SGP": [
       {
-        "text": {
-          "zh": "IEA 預測東南亞（含新加坡）用電量 2026–2030 年每年成長 5.3%；新加坡已是亞太資料中心樞紐，並以進口綠電（區域電網）作為減碳策略。",
-          "en": "The IEA projects Southeast Asia's (incl. Singapore) demand to grow 5.3% a year over 2026–2030; Singapore is already an APAC data-center hub and plans to import clean power via regional grids."
-        },
+        "text": { "zh": "IEA 預測東南亞（含新加坡）用電量 2026–2030 年每年成長 5.3%；新加坡已是亞太資料中心樞紐，並以進口綠電（區域電網）作為減碳策略。", "en": "The IEA projects Southeast Asia's (incl. Singapore) demand to grow 5.3% a year over 2026–2030; Singapore is already an APAC data-center hub and plans to import clean power via regional grids." },
         "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
       }
     ]

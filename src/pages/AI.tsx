@@ -45,7 +45,7 @@ export default function AI() {
   return (
     <div className="space-y-12 pt-8">
       <header>
-        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">🤖 {t('ai_title')}</h1>
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl">{t('ai_title')}</h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600">{t('ai_subtitle')}</p>
       </header>
 
@@ -56,11 +56,11 @@ export default function AI() {
 
       {/* 全球資料中心用電摘要 */}
       <section className="rounded-3xl border-2 border-brand-100 bg-brand-50/50 p-6">
-        <h2 className="font-bold text-brand-700">🌍 {t('ai_dc_global')}</h2>
+        <h2 className="font-bold text-brand-700">{t('ai_dc_global')}</h2>
         <div className="mt-3 flex flex-wrap items-baseline gap-x-8 gap-y-2">
           <div>
-            <div className="text-3xl font-bold text-stone-900">{fmt(g.dcTwh2024)} TWh</div>
-            <div className="text-xs text-stone-500">{t('ai_dc_2024', { t: g.dcTwh2024, s: g.dcShare2024 })}</div>
+            <div className="text-3xl font-bold text-stone-900">{fmt(g.dcTwhNow)} TWh</div>
+            <div className="text-xs text-stone-500">{t('ai_dc_now', { y: g.dcYearNow, t: g.dcTwhNow, s: g.dcShareNow })}</div>
           </div>
           <div className="text-2xl text-stone-300">→</div>
           <div>
@@ -75,10 +75,10 @@ export default function AI() {
 
       {/* 成長率對比 */}
       <section>
-        <h3 className="text-xl font-bold text-stone-900">📈 {t('ai_growth_title')}</h3>
+        <h3 className="text-xl font-bold text-stone-900">{t('ai_growth_title')}</h3>
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-stone-500">{pick(lang as Lang, gc.note as L10n)}</p>
         <p className="mt-2 max-w-3xl rounded-2xl bg-stone-100 px-4 py-2 text-xs leading-relaxed text-stone-500">
-          ℹ️ {pick(lang as Lang, gc.dataNote as L10n)}
+          {pick(lang as Lang, gc.dataNote as L10n)}
         </p>
         <div className="mt-5 space-y-4">
           {gc.rows.map((r) => (
@@ -124,7 +124,7 @@ export default function AI() {
                       <div className="h-full rounded-full bg-amber-500" style={{ width: `${(r.dcPct / maxPct) * 100}%` }} />
                     </div>
                     <span className="w-24 shrink-0 whitespace-nowrap text-right text-sm font-semibold text-amber-600">
-                      +{r.dcPct}%<span className="text-[10px] font-normal text-amber-400">{t('ai_growth_peryear')}</span>
+                      +{r.dcPct}%<span className="text-[10px] font-normal text-amber-600">{t('ai_growth_peryear')}</span>
                     </span>
                   </div>
                 </div>
@@ -197,14 +197,14 @@ export default function AI() {
 
       {/* 為什麼算力用 MW 衡量 */}
       <section className="rounded-3xl border-2 border-amber-100 bg-amber-50/60 p-5">
-        <h3 className="font-bold text-amber-800">💡 {pick(lang as Lang, aiEnergy.whyMw.title as L10n)}</h3>
+        <h3 className="font-bold text-amber-800">{pick(lang as Lang, aiEnergy.whyMw.title as L10n)}</h3>
         <p className="mt-2 text-sm leading-relaxed text-stone-700">{pick(lang as Lang, aiEnergy.whyMw.text as L10n)}</p>
       </section>
 
       {/* AI 超級電腦排行 */}
       {data && (
         <section>
-          <h3 className="text-xl font-bold text-stone-900">⚡ {t('ai_super_title')}</h3>
+          <h3 className="text-xl font-bold text-stone-900">{t('ai_super_title')}</h3>
           <p className="mt-1 text-sm text-stone-500">
             {t('ai_super_subtitle', { n: fmt(data.count), gw: (data.totalMw / 1000).toFixed(1) })}
           </p>
@@ -235,7 +235,7 @@ export default function AI() {
       {/* 各國 AI 算力功率 */}
       {data && (
         <section>
-          <h3 className="text-xl font-bold text-stone-900">🗺️ {t('ai_bycountry_title')}</h3>
+          <h3 className="text-xl font-bold text-stone-900">{t('ai_bycountry_title')}</h3>
           <p className="mt-1 text-sm text-stone-500">{t('ai_bycountry_subtitle')}</p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {Object.entries(data.byCountry)
@@ -259,7 +259,7 @@ export default function AI() {
 
       {/* 換個角度看 */}
       <section>
-        <h3 className="text-xl font-bold text-stone-900">💡 {t('ai_context_title')}</h3>
+        <h3 className="text-xl font-bold text-stone-900">{t('ai_context_title')}</h3>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {aiEnergy.context.map((c, i) => (
             <div key={i} className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">

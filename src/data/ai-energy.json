@@ -1,32 +1,27 @@
 {
   "_comment": "AI 與電力專區的人工整理資料：資料中心用電、成長率對比。逐筆查證附來源。",
   "global": {
-    "dcTwh2024": 415,
-    "dcShare2024": 1.5,
-    "dcTwh2030": 945,
-    "source": { "label": "IEA — Energy and AI (2025)", "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai" }
+    "dcTwhNow": 485,
+    "dcYearNow": 2025,
+    "dcShareNow": 1.7,
+    "dcTwh2030": 950,
+    "source": { "label": "IEA — Key Questions on Energy and AI（2026）；占比為本站以 IEA 2025 年全球用電 28,200 TWh 換算", "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" }
   },
   "growthCompare": {
     "title": { "zh": "全國用電成長 vs 資料中心用電成長", "en": "National demand growth vs data-center growth" },
-    "note": {
-      "zh": "資料中心成長遠快於整體用電，這是 AI 壓迫電網的主因。但只看百分比會誤導——中國成長率雖高於美國，美國新增的「電量」其實更多。因此下方同時列出絕對增量（TWh）。",
-      "en": "Data centers grow far faster than overall demand — the core reason AI strains grids. But percentages alone mislead: China's growth rate beats the US, yet the US adds more electricity in absolute terms. So absolute increases (TWh) are shown alongside."
-    },
-    "dataNote": {
-      "zh": "多數國家的政府並未單獨統計資料中心用電，因此下表只列出有可靠公開數據的國家與區域。",
-      "en": "Most governments do not report data-center electricity separately, so only countries and regions with reliable public data are listed."
-    },
+    "note": { "zh": "資料中心成長遠快於整體用電，這是 AI 壓迫電網的主因。但只看百分比會誤導——中國成長率雖高於美國，美國新增的「電量」其實更多。因此下方同時列出絕對增量（TWh）。", "en": "Data centers grow far faster than overall demand — the core reason AI strains grids. But percentages alone mislead: China's growth rate beats the US, yet the US adds more electricity in absolute terms. So absolute increases (TWh) are shown alongside." },
+    "dataNote": { "zh": "多數國家的政府並未單獨統計資料中心用電，因此下表只列出有可靠公開數據的國家與區域。", "en": "Most governments do not report data-center electricity separately, so only countries and regions with reliable public data are listed." },
     "rows": [
       {
         "iso3": "WORLD",
         "name": { "zh": "全球", "en": "World" },
         "nationalPct": 3.6,
-        "dcPct": 14.7,
-        "dcFrom": 415,
-        "dcTo": 945,
-        "period": "2024–2030",
-        "note": { "zh": "全球用電年增 3.6%；資料中心從 415 增至 945 TWh，等於新增 530 TWh——比日本全國一年用電還多。", "en": "Global demand grows 3.6%/yr; data centers go from 415 to 945 TWh — an increase of 530 TWh, more than Japan's entire annual consumption." },
-        "source": { "label": "IEA Electricity 2026 / Energy and AI", "url": "https://www.iea.org/reports/electricity-2026/demand" }
+        "dcPct": 14.4,
+        "dcFrom": 485,
+        "dcTo": 950,
+        "period": "2025–2030",
+        "note": { "zh": "全球用電年增 3.6%；資料中心從 485 增至 950 TWh，幾乎翻倍。2030 年的總量約等於日本全國一年的用電。", "en": "Global demand grows 3.6%/yr; data centers go from 485 to 950 TWh, nearly doubling. The 2030 total is roughly Japan’s entire annual consumption." },
+        "source": { "label": "IEA Electricity 2026 / Key Questions on Energy and AI（2026）", "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" }
       },
       {
         "iso3": "USA",
@@ -66,9 +61,9 @@
         "name": { "zh": "愛爾蘭", "en": "Ireland" },
         "nationalPct": null,
         "dcPct": null,
-        "period": "2015–2024",
-        "note": { "zh": "全球佔比最高的極端案例：資料中心佔全國用電從 5%（2015）暴增到 22%（2024），已超過全國都市家庭用電總和（18%）。", "en": "The world's most extreme case: data centers went from 5% of national electricity (2015) to 22% (2024) — more than all urban households combined (18%)." },
-        "source": { "label": "愛爾蘭中央統計局 CSO (2025)", "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2024/keyfindings/" }
+        "period": "2015–2025",
+        "note": { "zh": "占比極高的案例：資料中心占全國用電從 5%（2015）升到 23%（2025），超過所有都市家庭（18%）。", "en": "An extreme case: data centers went from 5% of national electricity (2015) to 23% (2025), more than all urban households (18%)." },
+        "source": { "label": "愛爾蘭中央統計局 CSO（2026.07）", "url": "https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/" }
       },
       {
         "iso3": "MYS",
@@ -104,46 +99,31 @@
         "name": { "zh": "台灣", "en": "Taiwan" },
         "nationalPct": null,
         "dcPct": null,
-        "period": "2024–2030",
-        "note": { "zh": "資料中心目前僅佔全台用電約 0.16%，但台電估 2024–2030 年 AI（含資料中心）將累計新增約 1.85GW 用電；國科會估 AI 算力中心從 2026 年 60MW 增至 2029 年 450MW（6.5 倍）。", "en": "Data centers use just ~0.16% of Taiwan's electricity today, but Taipower expects ~1.85 GW of cumulative new AI/data-center load in 2024–2030, and the NSTC projects AI compute centers to grow from 60 MW (2026) to 450 MW (2029) — 6.5×." },
+        "period": "2026–2030",
+        "note": { "zh": "資料中心目前約占全台用電 0.16%（國科會口徑）。經濟部估到 2030 年，半導體與 AI 相關新增用電超過 5GW；國科會估 AI 算力中心從 2026 年 60MW 增至 2029 年 450MW。", "en": "Data centers use about 0.16% of Taiwan’s electricity today (NSTC basis). The MOEA expects chips and AI to add over 5 GW by 2030; the NSTC sees AI compute centers growing from 60 MW (2026) to 450 MW (2029)." },
         "source": { "label": "報導者 / 台電 / 國科會", "url": "https://www.twreporter.org/a/data-center-electricity-demand" }
       }
     ]
   },
   "whyMw": {
     "title": { "zh": "為什麼算力要用「電力（MW）」來衡量？", "en": "Why is AI compute measured in megawatts?" },
-    "text": {
-      "zh": "因為對電網而言，一座 AI 資料中心就是一個「用電戶」，衡量它的唯一共通單位是功率（MW＝百萬瓦）。晶片數量會因世代不同而失真（一顆新晶片可能抵十顆舊的），但電力不會：300MW 就是 300MW，可以直接跟一座燃氣電廠或一座城市相比。業界也用 MW 來規劃：申請併網、簽購電契約、評估變電站容量，全都以 MW 計價。所以「這座 AI 叢集有多大」在能源界的答案永遠是幾 MW，而不是幾張 GPU。",
-      "en": "To a grid operator, an AI data center is simply a load — and the only universal unit for that is power (MW). Chip counts distort across generations (one new chip can replace ten old ones), but electricity does not: 300 MW is 300 MW, directly comparable to a gas plant or a city. The industry plans in MW too — grid connection requests, power purchase agreements and substation sizing are all denominated in megawatts. So in energy terms, the size of an AI cluster is always answered in MW, not GPUs."
-    }
+    "text": { "zh": "因為對電網而言，一座 AI 資料中心就是一個「用電戶」，衡量它的唯一共通單位是功率（MW＝百萬瓦）。晶片數量會因世代不同而失真（一顆新晶片可能抵十顆舊的），但電力不會：300MW 就是 300MW，可以直接跟一座燃氣電廠或一座城市相比。業界也用 MW 來規劃：申請併網、簽購電契約、評估變電站容量，全都以 MW 計價。所以「這座 AI 叢集有多大」在能源界的答案永遠是幾 MW，而不是幾張 GPU。", "en": "To a grid operator, an AI data center is simply a load — and the only universal unit for that is power (MW). Chip counts distort across generations (one new chip can replace ten old ones), but electricity does not: 300 MW is 300 MW, directly comparable to a gas plant or a city. The industry plans in MW too — grid connection requests, power purchase agreements and substation sizing are all denominated in megawatts. So in energy terms, the size of an AI cluster is always answered in MW, not GPUs." }
   },
   "re100": {
-    "text": {
-      "zh": "脈絡：全球有 442 家企業加入 RE100（承諾 100% 使用再生電力），合計年用電 583 TWh——約佔全球用電 2%，比整個南韓還多；2024 年這些企業的再生能源比例平均為 53%。但多數企業只公布比例、不公布絕對用電量，因此下表有不少「未揭露」。",
-      "en": "Context: 442 companies have joined RE100 (pledging 100% renewable electricity), together using 583 TWh a year — about 2% of world electricity, more than all of South Korea. Their average renewable share reached 53% in 2024. Most, however, publish only percentages and not absolute consumption — hence the many 'not disclosed' entries below."
-    },
-    "source": { "label": "RE100 / Climate Group (2025)", "url": "https://www.there100.org/our-work/press/re100s-electricity-consumption-overtakes-south-koreas-calls-action-ahead-11th-basic" }
+    "text": { "zh": "脈絡：RE100 最新一期揭露中，408 家企業一年用電超過 557 TWh。自報再生能源比例 59%，但符合 RE100 標準、被認列的只有 43%（多為 2024 年資料）。多數企業只公布比例、不公布總用電量，因此下表有不少「未揭露」。", "en": "Context: in RE100’s latest disclosure, 408 companies used over 557 TWh a year. They reported 59% as renewable, but only 43% met RE100’s criteria (mostly 2024 data). Most publish percentages rather than total consumption, hence the many \"not disclosed\" entries below." },
+    "source": { "label": "RE100 年度揭露報告（2026.09），經 Sustainable Stories", "url": "https://sustainablestories.africa/insights-and-data/members-report-more-renewable-power-than-disclosure-rules-can-recognise" }
   },
   "context": [
     {
-      "text": {
-        "zh": "把 AI 算力放進電力尺度：全球現存 AI 超級電腦合計約 2.7GW，其中光是 xAI 的 Colossus 三期就達 783MW——相當於一部大型核能機組的裝置容量。",
-        "en": "Putting AI compute in power terms: the world's existing AI supercomputers total ~2.7 GW, and xAI's Colossus phases 1–3 alone reach 783 MW — about the capacity of a large nuclear unit."
-      },
+      "text": { "zh": "把 AI 算力放進電力尺度：全球現存 AI 超級電腦合計約 2.7GW，其中光是 xAI 的 Colossus 三期就達 783MW——相當於一部大型核能機組的裝置容量。", "en": "Putting AI compute in power terms: the world's existing AI supercomputers total ~2.7 GW, and xAI's Colossus phases 1–3 alone reach 783 MW — about the capacity of a large nuclear unit." },
       "source": { "label": "Epoch AI (2026)", "url": "https://epoch.ai/data/ai-supercomputers" }
     },
     {
-      "text": {
-        "zh": "IEA 指出：到 2030 年，美國光是資料中心的用電，就將超過鋁、鋼、水泥、化學等所有高耗能工業的總和。",
-        "en": "The IEA notes that by 2030, US data centers alone will use more electricity than aluminium, steel, cement, chemicals and all other energy-intensive industries combined."
-      },
+      "text": { "zh": "IEA 指出：到 2030 年，美國光是資料中心的用電，就將超過鋁、鋼、水泥、化學等所有高耗能工業的總和。", "en": "The IEA notes that by 2030, US data centers alone will use more electricity than aluminium, steel, cement, chemicals and all other energy-intensive industries combined." },
       "source": { "label": "IEA — Energy and AI (2025)", "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai" }
     },
     {
-      "text": {
-        "zh": "先進經濟體到 2030 年約有四分之一的新增電力需求將來自資料中心——這是電網規劃者面對的新變數。",
-        "en": "In advanced economies, about a quarter of all electricity demand growth to 2030 will come from data centers — a new variable for grid planners."
-      },
+      "text": { "zh": "先進經濟體到 2030 年約有四分之一的新增電力需求將來自資料中心——這是電網規劃者面對的新變數。", "en": "In advanced economies, about a quarter of all electricity demand growth to 2030 will come from data centers — a new variable for grid planners." },
       "source": { "label": "IEA Electricity 2026", "url": "https://www.iea.org/reports/electricity-2026/demand" }
     }
   ]

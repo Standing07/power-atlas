@@ -5,9 +5,17 @@ import { loadIndex } from '../lib/data'
 
 export default function Layout() {
   const { t, lang, setLang } = useLang()
+  // 抓取日與資料年份是兩回事：抓取日是我們最後一次跑管線的日期，
+  // 資料年份是上游（Ember/OWID）目前最新的「完整年度」。兩個都標，避免被誤讀成沒更新。
   const [dataDate, setDataDate] = useState<string | null>(null)
+  const [dataYear, setDataYear] = useState<number | null>(null)
   useEffect(() => {
-    loadIndex().then((idx) => setDataDate(idx.generated)).catch(() => {})
+    loadIndex()
+      .then((idx) => {
+        setDataDate(idx.generated)
+        setDataYear(idx.world.latestYear)
+      })
+      .catch(() => {})
   }, [])
 
   const navCls = ({ isActive }: { isActive: boolean }) =>
@@ -17,10 +25,18 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      {/* 四個站共用的回總站列：唯一需要統一的東西，其餘各站保持自己的個性。
+          沒有它的話，訪客從社群點進單一子站，逛完就走，永遠不知道還有其他作品。 */}
+      <div className="border-b border-stone-200 bg-stone-50">
+        <div className="mx-auto max-w-6xl px-4 py-1.5">
+          <a href="https://mrstan.net" className="text-xs text-stone-500 transition-colors hover:text-stone-900">
+            ← Mr. Stan
+          </a>
+        </div>
+      </div>
       <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
           <NavLink to="/" className="flex items-center gap-2 text-lg font-bold text-stone-900">
-            <span className="text-xl">⚡</span>
             {t('siteName')}
           </NavLink>
           <nav className="order-3 flex w-full flex-wrap gap-1 sm:order-2 sm:ml-4 sm:w-auto">
@@ -44,12 +60,18 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-stone-200 bg-white py-8 text-center text-xs leading-relaxed text-stone-400">
-        <div className="mx-auto max-w-3xl space-y-1 px-4">
-          <p>⚡ {t('siteName')} — {t('siteTagline')}</p>
+      <footer className="border-t border-stone-200 bg-white py-8 text-xs leading-relaxed text-stone-400">
+        <div className="mx-auto max-w-6xl space-y-1 px-4">
+          <p>{t('siteName')} — {t('siteTagline')}</p>
           <p>{t('footer_license')}</p>
           <p>{t('footer_disclaimer')}</p>
-          {dataDate && <p>{lang === 'zh' ? `資料更新日期：${dataDate}` : `Data last updated: ${dataDate}`}</p>}
+          {dataDate && (
+            <p>
+              {lang === 'zh'
+                ? `資料抓取日期：${dataDate}${dataYear ? `　｜　上游最新完整年度：${dataYear} 年` : ''}`
+                : `Data fetched: ${dataDate}${dataYear ? `　|　Latest complete year upstream: ${dataYear}` : ''}`}
+            </p>
+          )}
         </div>
       </footer>
       <ScrollRestoration />

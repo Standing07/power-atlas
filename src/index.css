@@ -2,13 +2,42 @@
 @import 'flag-icons/css/flag-icons.min.css';
 
 @theme {
-  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', ui-sans-serif, system-ui,
+  --font-sans: 'Iansui', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', ui-sans-serif, system-ui,
     -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --color-brand-50: #eefcf6;
-  --color-brand-100: #d7f6e9;
-  --color-brand-500: #10a37f;
-  --color-brand-600: #0c8a6c;
-  --color-brand-700: #0a6f58;
+  --color-brand-50: #eef0d9;
+  --color-brand-100: #dfe4bd;
+  --color-brand-500: #5f7434;
+  --color-brand-600: #52672b;
+  --color-brand-700: #3f5021;
+  /* 大地色系（2026-12-28）：直接改寫 Tailwind 的色票，整站元件不必逐一改 class。
+     四個站共用同一組紙色、樹皮色，主色各自不同。 */
+  --color-white: #fdf7e9;
+  --color-stone-50: #f4ead6;
+  --color-stone-100: #ebdfc6;
+  --color-stone-200: #dccbab;
+  --color-stone-300: #c6b18c;
+  --color-stone-400: #766143;
+  --color-stone-500: #5f4e38;
+  --color-stone-600: #594934;
+  --color-stone-700: #463828;
+  --color-stone-800: #382c1f;
+  --color-stone-900: #2b2118;
+  --color-amber-50: #f8e9c4;
+  --color-amber-100: #f1dba5;
+  --color-amber-200: #e6c77f;
+  --color-amber-400: #d2a03c;
+  --color-amber-500: #97670f;
+  --color-amber-600: #855a0f;
+  --color-amber-700: #7a5210;
+  --color-amber-800: #664410;
+  --color-amber-900: #53370f;
+  --radius-3xl: 0.9rem;
+  --radius-2xl: 0.7rem;
+  --shadow-sm: 0 1px 0 rgb(91 66 36 / 0.14);
+  --color-red-50: #f6ddcf;
+  --color-red-500: #b04a2a;
+  --color-red-600: #9c3f22;
+  --color-red-700: #83331b;
 }
 
 html {
@@ -19,9 +48,30 @@ body {
   @apply bg-stone-50 text-stone-800 antialiased;
 }
 
+/* 標題用霞鶩文楷（手寫感的楷體）；內文維持黑體，小字才好讀。 */
+h1,
+h2,
+h3 {
+  font-family: 'Iansui', 'Kaiti TC', 'BiauKai', 'Noto Sans TC', 'PingFang TC', serif;
+  /* 芫荽只有一種粗細：標題不用瀏覽器硬擠的假粗體，改加一點點描邊。 */
+  font-synthesis-weight: none;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+/* 英文版標題用 Young Serif，跟主站大標同一套 */
+:root:lang(en) :is(h1, h2, h3) {
+  font-family: 'Young Serif', Georgia, serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0;
+}
+
+/* 紙張纖維：一小塊靜態雜訊重複鋪滿，不是圖檔、不影響載入。 */
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 /* 電廠地圖底圖：OpenStreetMap 原圖偏彩色，會蓋過彩色的電廠圓點。
-   只對「底圖圖磚」去彩度、提亮，做出接近 CARTO Positron 的淺灰效果；
+   只對「底圖圖磚」去彩度、提亮，再加一點暖褐，跟全站紙色一致；
    電廠標記畫在另一個圖層（overlay pane），不受影響。 */
 .leaflet-tile-pane {
-  filter: grayscale(1) brightness(1.06) contrast(0.92);
+  filter: grayscale(1) sepia(0.32) brightness(1.04) contrast(0.9);
 }

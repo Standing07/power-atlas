@@ -5,32 +5,68 @@
       "roadmap": [
         {
           "year": "2025",
-          "headline": { "zh": "非核家園達成年", "en": "Nuclear-free milestone year" },
+          "headline": { "zh": "原訂目標（再生能源實際為 13.3%）", "en": "Original target (actual renewables: 13.3%)" },
           "items": [
-            { "k": { "zh": "燃氣", "en": "Gas" }, "v": "50%" },
-            { "k": { "zh": "燃煤", "en": "Coal" }, "v": "27%" },
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "20%" },
-            { "k": { "zh": "核能", "en": "Nuclear" }, "v": "1%" },
-            { "k": { "zh": "太陽光電裝置", "en": "Solar capacity" }, "v": "20 GW" },
-            { "k": { "zh": "離岸風電裝置", "en": "Offshore wind" }, "v": "5.7 GW" }
+            {
+              "k": { "zh": "燃氣", "en": "Gas" },
+              "v": "50%"
+            },
+            {
+              "k": { "zh": "燃煤", "en": "Coal" },
+              "v": "27%"
+            },
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "20%"
+            },
+            {
+              "k": { "zh": "核能", "en": "Nuclear" },
+              "v": "1%"
+            },
+            {
+              "k": { "zh": "太陽光電裝置", "en": "Solar capacity" },
+              "v": "20 GW"
+            },
+            {
+              "k": { "zh": "離岸風電裝置", "en": "Offshore wind" },
+              "v": "5.7 GW"
+            }
           ]
         },
         {
           "year": "2030",
           "headline": { "zh": "淨零轉型階段目標", "en": "Net-zero interim target" },
           "items": [
-            { "k": { "zh": "燃氣", "en": "Gas" }, "v": "50%" },
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "27–30%" },
-            { "k": { "zh": "燃煤", "en": "Coal" }, "v": "20%" }
+            {
+              "k": { "zh": "燃氣", "en": "Gas" },
+              "v": "50%"
+            },
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "27–30%"
+            },
+            {
+              "k": { "zh": "燃煤", "en": "Coal" },
+              "v": "20%"
+            }
           ]
         },
         {
           "year": "2050",
           "headline": { "zh": "淨零排放", "en": "Net zero" },
           "items": [
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "60–70%" },
-            { "k": { "zh": "氫能", "en": "Hydrogen" }, "v": "9–12%" },
-            { "k": { "zh": "含碳捕捉火力", "en": "Thermal + CCUS" }, "v": "20–27%" }
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "60–70%"
+            },
+            {
+              "k": { "zh": "氫能", "en": "Hydrogen" },
+              "v": "9–12%"
+            },
+            {
+              "k": { "zh": "含碳捕捉火力", "en": "Thermal + CCUS" },
+              "v": "20–27%"
+            }
           ]
         }
       ],
@@ -45,8 +81,14 @@
         {
           "date": "2025.08",
           "title": { "zh": "核三重啟公投未過門檻", "en": "Nuclear restart referendum falls short" },
-          "text": { "zh": "823 公投同意 434 萬 vs 不同意 151 萬，同意遠多於不同意，但未達 500 萬有效同意門檻而未通過；政府隨後表示將制定核安審查辦法。", "en": "434k voted yes vs 151k no — a wide margin, but below the 5M threshold to pass; the government then pledged a nuclear safety-review framework." },
+          "text": { "zh": "823 公投同意 434 萬 vs 不同意 151 萬，同意遠多於不同意，但未達 500 萬有效同意門檻而未通過；政府隨後表示將制定核安審查辦法。", "en": "4.34M voted yes vs 1.51M no — a wide margin, but below the 5M threshold to pass; the government then pledged a nuclear safety-review framework." },
           "source": { "label": "報導者（2025）", "url": "https://www.twreporter.org/a/referendum-to-restart-maanshan-nuclear-power-plant-result" }
+        },
+        {
+          "date": "2026.09",
+          "title": { "zh": "核三再運轉計畫通過審查", "en": "Maanshan restart plan clears review" },
+          "text": { "zh": "核安會完成核三廠再運轉計畫審查，台電接著進行設備測試與自主安全檢查，之後仍須再送審；核二廠再運轉計畫也在 12 月送出。", "en": "The nuclear regulator completed its review of the Maanshan restart plan. Taipower is now running equipment tests and safety checks, which need a further review; a plan for the Kuosheng plant followed in December." },
+          "source": { "label": "TechNews（2026.12）", "url": "https://technews.tw/2026/12/18/taiwan-nuclear-restart-maanshan-chinshan-review/" }
         }
       ]
     },
@@ -56,21 +98,48 @@
           "year": "2023",
           "headline": { "zh": "現況（實際）", "en": "Actual" },
           "items": [
-            { "k": { "zh": "火力", "en": "Thermal" }, "v": "~69%" },
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "~23%" },
-            { "k": { "zh": "核能", "en": "Nuclear" }, "v": "~8%" }
+            {
+              "k": { "zh": "火力", "en": "Thermal" },
+              "v": "~69%"
+            },
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "~23%"
+            },
+            {
+              "k": { "zh": "核能", "en": "Nuclear" },
+              "v": "~8%"
+            }
           ]
         },
         {
           "year": "2040",
           "headline": { "zh": "第七次能源基本計畫", "en": "7th Strategic Energy Plan" },
           "items": [
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "40–50%" },
-            { "k": { "zh": "　└ 太陽能", "en": "  └ Solar" }, "v": "23–29%" },
-            { "k": { "zh": "　└ 水力", "en": "  └ Hydro" }, "v": "8–10%" },
-            { "k": { "zh": "　└ 風力", "en": "  └ Wind" }, "v": "4–8%" },
-            { "k": { "zh": "核能", "en": "Nuclear" }, "v": "~20%" },
-            { "k": { "zh": "火力", "en": "Thermal" }, "v": "30–40%" }
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "40–50%"
+            },
+            {
+              "k": { "zh": "　└ 太陽能", "en": "  └ Solar" },
+              "v": "23–29%"
+            },
+            {
+              "k": { "zh": "　└ 水力", "en": "  └ Hydro" },
+              "v": "8–10%"
+            },
+            {
+              "k": { "zh": "　└ 風力", "en": "  └ Wind" },
+              "v": "4–8%"
+            },
+            {
+              "k": { "zh": "核能", "en": "Nuclear" },
+              "v": "~20%"
+            },
+            {
+              "k": { "zh": "火力", "en": "Thermal" },
+              "v": "30–40%"
+            }
           ]
         }
       ],
@@ -90,24 +159,42 @@
           "year": "2023",
           "headline": { "zh": "現況（實際）", "en": "Actual" },
           "items": [
-            { "k": { "zh": "無碳電力（核＋再生）", "en": "Carbon-free" }, "v": "39.1%" }
+            {
+              "k": { "zh": "無碳電力（核＋再生）", "en": "Carbon-free" },
+              "v": "39.1%"
+            }
           ]
         },
         {
           "year": "2030",
           "headline": { "zh": "第 11 次電力計畫", "en": "11th Basic Plan" },
           "items": [
-            { "k": { "zh": "核能", "en": "Nuclear" }, "v": "31.8%" },
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "18.8%" }
+            {
+              "k": { "zh": "核能", "en": "Nuclear" },
+              "v": "31.8%"
+            },
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "18.8%"
+            }
           ]
         },
         {
           "year": "2038",
           "headline": { "zh": "計畫終點", "en": "Plan horizon" },
           "items": [
-            { "k": { "zh": "核能", "en": "Nuclear" }, "v": "35.2%" },
-            { "k": { "zh": "再生能源", "en": "Renewables" }, "v": "29.2%" },
-            { "k": { "zh": "無碳電力合計", "en": "Carbon-free total" }, "v": "70.7%" }
+            {
+              "k": { "zh": "核能", "en": "Nuclear" },
+              "v": "35.2%"
+            },
+            {
+              "k": { "zh": "再生能源", "en": "Renewables" },
+              "v": "29.2%"
+            },
+            {
+              "k": { "zh": "無碳電力合計", "en": "Carbon-free total" },
+              "v": "70.7%"
+            }
           ]
         }
       ],
@@ -127,17 +214,32 @@
           "year": "2030",
           "headline": { "zh": "原 NDC（風光目標已提前達成）", "en": "Original NDC (wind+solar hit early)" },
           "items": [
-            { "k": { "zh": "風電＋太陽能裝置", "en": "Wind + solar" }, "v": "1,200 GW" },
-            { "k": { "zh": "非化石能源佔一次能源", "en": "Non-fossil of primary energy" }, "v": "~25%" }
+            {
+              "k": { "zh": "風電＋太陽能裝置", "en": "Wind + solar" },
+              "v": "1,200 GW"
+            },
+            {
+              "k": { "zh": "非化石能源佔一次能源", "en": "Non-fossil of primary energy" },
+              "v": "~25%"
+            }
           ]
         },
         {
           "year": "2035",
           "headline": { "zh": "新 NDC（2025.09 宣布）", "en": "New NDC (Sept 2025)" },
           "items": [
-            { "k": { "zh": "風電＋太陽能裝置", "en": "Wind + solar" }, "v": "3,600 GW" },
-            { "k": { "zh": "非化石能源佔一次能源", "en": "Non-fossil of primary energy" }, "v": ">30%" },
-            { "k": { "zh": "淨排放較峰值", "en": "Net emissions vs peak" }, "v": "−7~10%" }
+            {
+              "k": { "zh": "風電＋太陽能裝置", "en": "Wind + solar" },
+              "v": "3,600 GW"
+            },
+            {
+              "k": { "zh": "非化石能源佔一次能源", "en": "Non-fossil of primary energy" },
+              "v": ">30%"
+            },
+            {
+              "k": { "zh": "淨排放較峰值", "en": "Net emissions vs peak" },
+              "v": "−7~10%"
+            }
           ]
         }
       ],
@@ -157,17 +259,32 @@
           "year": "2030",
           "headline": { "zh": "PDP8 修訂版裝置容量", "en": "Revised PDP8 capacity" },
           "items": [
-            { "k": { "zh": "太陽能", "en": "Solar" }, "v": "46.5 GW" },
-            { "k": { "zh": "陸域/近岸風電", "en": "Onshore/nearshore wind" }, "v": "26–38 GW" },
-            { "k": { "zh": "離岸風電", "en": "Offshore wind" }, "v": "17 GW" },
-            { "k": { "zh": "儲能", "en": "Storage" }, "v": "10–16.3 GW" }
+            {
+              "k": { "zh": "太陽能", "en": "Solar" },
+              "v": "46.5 GW"
+            },
+            {
+              "k": { "zh": "陸域/近岸風電", "en": "Onshore/nearshore wind" },
+              "v": "26–38 GW"
+            },
+            {
+              "k": { "zh": "離岸風電", "en": "Offshore wind" },
+              "v": "17 GW"
+            },
+            {
+              "k": { "zh": "儲能", "en": "Storage" },
+              "v": "10–16.3 GW"
+            }
           ]
         },
         {
           "year": "2030–35",
           "headline": { "zh": "核電重返", "en": "Nuclear returns" },
           "items": [
-            { "k": { "zh": "寧順一、二廠", "en": "Ninh Thuan 1 & 2" }, "v": "4–6.4 GW" }
+            {
+              "k": { "zh": "寧順一、二廠", "en": "Ninh Thuan 1 & 2" },
+              "v": "4–6.4 GW"
+            }
           ]
         }
       ],
@@ -187,15 +304,24 @@
           "year": "2025 中",
           "headline": { "zh": "提前五年達標（實際）", "en": "Hit early (actual)" },
           "items": [
-            { "k": { "zh": "總裝置容量", "en": "Total capacity" }, "v": ">500 GW" },
-            { "k": { "zh": "非化石容量", "en": "Non-fossil" }, "v": "256 GW（51%）" }
+            {
+              "k": { "zh": "總裝置容量", "en": "Total capacity" },
+              "v": ">500 GW"
+            },
+            {
+              "k": { "zh": "非化石容量", "en": "Non-fossil" },
+              "v": "256 GW（51%）"
+            }
           ]
         },
         {
           "year": "2030",
           "headline": { "zh": "COP26 承諾", "en": "COP26 pledge" },
           "items": [
-            { "k": { "zh": "非化石裝置容量", "en": "Non-fossil capacity" }, "v": "500 GW" }
+            {
+              "k": { "zh": "非化石裝置容量", "en": "Non-fossil capacity" },
+              "v": "500 GW"
+            }
           ]
         }
       ],
@@ -215,16 +341,28 @@
           "year": "2030",
           "headline": { "zh": "能源法（EEG）目標", "en": "EEG statutory target" },
           "items": [
-            { "k": { "zh": "再生能源佔電力消費", "en": "Renewable electricity" }, "v": "80%" },
-            { "k": { "zh": "太陽光電裝置", "en": "Solar capacity" }, "v": "200 GW" },
-            { "k": { "zh": "離岸風電裝置", "en": "Offshore wind" }, "v": "30 GW" }
+            {
+              "k": { "zh": "再生能源佔電力消費", "en": "Renewable electricity" },
+              "v": "80%"
+            },
+            {
+              "k": { "zh": "太陽光電裝置", "en": "Solar capacity" },
+              "v": "200 GW"
+            },
+            {
+              "k": { "zh": "離岸風電裝置", "en": "Offshore wind" },
+              "v": "30 GW"
+            }
           ]
         },
         {
           "year": "2038",
           "headline": { "zh": "燃煤退場（力拚提前至 2030）", "en": "Coal exit (aiming for 2030)" },
           "items": [
-            { "k": { "zh": "燃煤發電", "en": "Coal power" }, "v": "0" }
+            {
+              "k": { "zh": "燃煤發電", "en": "Coal power" },
+              "v": "0"
+            }
           ]
         }
       ],
@@ -237,9 +375,18 @@
           "year": "2030",
           "headline": { "zh": "國家再生能源目標", "en": "National renewables target" },
           "items": [
-            { "k": { "zh": "再生能源佔電網", "en": "Renewable electricity" }, "v": "82%" },
-            { "k": { "zh": "CIS 保底新增容量", "en": "CIS underwritten capacity" }, "v": "40 GW" },
-            { "k": { "zh": "　└ 再生能源發電", "en": "  └ renewable generation" }, "v": "26 GW" }
+            {
+              "k": { "zh": "再生能源佔電網", "en": "Renewable electricity" },
+              "v": "82%"
+            },
+            {
+              "k": { "zh": "CIS 保底新增容量", "en": "CIS underwritten capacity" },
+              "v": "40 GW"
+            },
+            {
+              "k": { "zh": "　└ 再生能源發電", "en": "  └ renewable generation" },
+              "v": "26 GW"
+            }
           ]
         }
       ],

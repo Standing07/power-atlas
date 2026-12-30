@@ -49,9 +49,9 @@ export default function Country() {
 
   if (failed)
     return (
-      <div className="py-24 text-center">
+      <div className="py-24">
         <p className="text-lg text-stone-500">{t('not_found')}</p>
-        <div className="mt-4 flex items-center justify-center gap-6">
+        <div className="mt-4 flex items-center gap-6">
           <button
             type="button"
             onClick={() => setAttempt((a) => a + 1)}
@@ -63,7 +63,7 @@ export default function Country() {
         </div>
       </div>
     )
-  if (!data || !index) return <div className="py-24 text-center text-stone-400">{t('loading')}</div>
+  if (!data || !index) return <div className="py-24 text-stone-400">{t('loading')}</div>
 
   const entry = index.countries.find((c) => c.iso3 === data.iso3)
   const latest = [...data.series].reverse().find((p) => p.generation != null) ?? data.series.at(-1)!
@@ -177,7 +177,7 @@ export function CountryView({
           <h2 className="font-bold text-stone-900">{t('mix_title')}</h2>
           <p className="text-xs text-stone-400">{t('mix_subtitle', { y: latest.year })}</p>
           <MixPie point={latest} />
-          {latest.splitEstimated && <p className="mt-1 text-center text-[11px] text-stone-400">※ {t('est_split_note')}</p>}
+          {latest.splitEstimated && <p className="mt-1 text-[11px] text-stone-400">※ {t('est_split_note')}</p>}
         </div>
         <EnergyIdCard latest={latest} entry={entry} />
       </section>
@@ -213,7 +213,7 @@ function SectorSection({ iso3 }: { iso3: string }) {
   if (!entry) return null
   return (
     <section className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">
-      <h2 className="font-bold text-stone-900">🔌 {t('sectors_title')}</h2>
+      <h2 className="font-bold text-stone-900">{t('sectors_title')}</h2>
       <p className="text-xs text-stone-400">{t('sectors_subtitle', { y: entry.year })}</p>
       <div className="mt-4 space-y-2.5">
         {entry.sectors.map((s) => (
@@ -226,7 +226,7 @@ function SectorSection({ iso3 }: { iso3: string }) {
           </div>
         ))}
       </div>
-      {entry.note && <p className="mt-3 text-xs leading-relaxed text-stone-500">💡 {pick(lang as Lang, entry.note)}</p>}
+      {entry.note && <p className="mt-3 text-xs leading-relaxed text-stone-500">{pick(lang as Lang, entry.note)}</p>}
       <a href={entry.source.url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-brand-600 hover:underline">
         {t('source_label')}：{pick(lang as Lang, entry.source.label)} ↗
       </a>
@@ -252,7 +252,7 @@ function PlanSection({ iso3 }: { iso3: string }) {
     <>
       {(entry.roadmap.length > 0 || entry.roadmapNote) && (
         <section>
-          <h2 className="text-xl font-bold text-stone-900">🧭 {t('plan_title')}</h2>
+          <h2 className="text-xl font-bold text-stone-900">{t('plan_title')}</h2>
           <p className="mt-1 text-sm text-stone-500">{t('plan_subtitle')}</p>
           {entry.roadmap.length > 0 && (
             <div className="mt-4 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
@@ -284,7 +284,7 @@ function PlanSection({ iso3 }: { iso3: string }) {
       )}
       {entry.shifts.length > 0 && (
         <section>
-          <h2 className="text-xl font-bold text-stone-900">📌 {t('shifts_title')}</h2>
+          <h2 className="text-xl font-bold text-stone-900">{t('shifts_title')}</h2>
           <p className="mt-1 text-sm text-stone-500">{t('shifts_subtitle')}</p>
           <ol className="mt-5 space-y-0 border-l-2 border-brand-100 pl-6">
             {entry.shifts.map((ev, i) => (
@@ -312,7 +312,7 @@ function OutlookSection({ iso3 }: { iso3: string }) {
   if (!items.length) return null
   return (
     <section>
-      <h2 className="text-xl font-bold text-stone-900">🔮 {t('outlook_title')}</h2>
+      <h2 className="text-xl font-bold text-stone-900">{t('outlook_title')}</h2>
       <p className="mt-1 text-sm text-stone-500">{t('outlook_subtitle')}</p>
       <div className="mt-4">
         <SourcedCarousel items={items} accent />
@@ -350,7 +350,7 @@ function ConsumersSection({ iso3 }: { iso3: string }) {
   if (!items.length) return null
   return (
     <section>
-      <h2 className="text-xl font-bold text-stone-900">🏭 {t('consumers_title')}</h2>
+      <h2 className="text-xl font-bold text-stone-900">{t('consumers_title')}</h2>
       <p className="mt-1 text-sm text-stone-500">{t('consumers_subtitle')}</p>
       <div className="mt-4">
         <SourcedCarousel items={items} />
@@ -366,7 +366,7 @@ function InsightsSection({ iso3 }: { iso3: string }) {
   if (!items?.length) return null
   return (
     <section>
-      <h2 className="text-xl font-bold text-stone-900">🔍 {t('insights_title')}</h2>
+      <h2 className="text-xl font-bold text-stone-900">{t('insights_title')}</h2>
       <p className="mt-1 text-sm text-stone-500">{t('insights_subtitle')}</p>
       <div className="mt-4">
         <SourcedCarousel items={items} />
@@ -383,7 +383,7 @@ function EnergyIdCard({ latest, entry }: { latest: SeriesPoint; entry?: CountryI
 
   return (
     <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">
-      <h2 className="font-bold text-stone-900">🪪 {t('idcard_title')}</h2>
+      <h2 className="font-bold text-stone-900">{t('idcard_title')}</h2>
 
       <div className="mt-4">
         <div className="flex items-center gap-1 text-sm font-medium text-stone-700">

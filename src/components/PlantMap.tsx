@@ -62,11 +62,11 @@ export default function PlantMap({ iso3 }: { iso3: string }) {
     layer.clearLayers()
     const shown = activeTier ? plants.filter((p) => p.tier === activeTier) : plants
     for (const p of shown) {
-      const color = ENERGY_COLORS[p.fuel] ?? '#a8a29e'
+      const color = ENERGY_COLORS[p.fuel] ?? '#8f7c60'
       const fuelName = t(ENERGY_LABEL_KEYS[p.fuel] ?? 'src_otherRenewables')
       L.circleMarker([p.lat, p.lon], {
         radius: TIER_RADIUS[p.tier] ?? 5,
-        color: '#fff',
+        color: '#fdf7e9',
         weight: 1,
         fillColor: color,
         fillOpacity: 0.85,
@@ -92,7 +92,7 @@ export default function PlantMap({ iso3 }: { iso3: string }) {
     <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 px-4 py-3">
         <div>
-          <h2 className="font-bold text-stone-900">🏭 {t('plants_title')}</h2>
+          <h2 className="font-bold text-stone-900">{t('plants_title')}</h2>
           <p className="text-xs text-stone-400">{plants ? t('plants_subtitle', { n: plants.length }) : t('loading')}</p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -121,13 +121,13 @@ export default function PlantMap({ iso3 }: { iso3: string }) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-stone-100 px-4 py-2.5 text-xs text-stone-500">
         {fuelsPresent.map((f) => (
           <span key={f} className="inline-flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: ENERGY_COLORS[f] ?? '#a8a29e' }} />
+            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: ENERGY_COLORS[f] ?? '#8f7c60' }} />
             {t(ENERGY_LABEL_KEYS[f] ?? 'src_otherRenewables')}
           </span>
         ))}
         <span className="ml-auto text-[11px] text-stone-400">{t('plants_size_note')}</span>
       </div>
-      <p className="border-t border-stone-100 px-4 py-2 text-center text-[11px] text-stone-400">
+      <p className="border-t border-stone-100 px-4 py-2 text-[11px] text-stone-400">
         {t('plants_source')}：
         {source ? (
           <a href={source.url} target="_blank" rel="noreferrer" className="text-brand-600 hover:underline">

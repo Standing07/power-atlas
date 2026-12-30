@@ -33,7 +33,7 @@ export default function Companies() {
       <Carousel
         items={offtakersData.slides.map((s) => (
           <div key={s.title.en} className="flex h-full min-h-44 flex-col rounded-3xl border-2 border-brand-100 bg-brand-50/50 p-5">
-            <h2 className="font-bold text-brand-700">🌍 {t('offtakers_title')}｜{pick(lang as Lang, s.title as L10n)}</h2>
+            <h2 className="font-bold text-brand-700">{t('offtakers_title')}｜{pick(lang as Lang, s.title as L10n)}</h2>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-700">{pick(lang as Lang, s.text as L10n)}</p>
             <a href={s.source.url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-brand-600 hover:underline">
               {t('source_label')}：{s.source.label} ↗
@@ -112,7 +112,7 @@ export default function Companies() {
       </div>
 
       <p className="rounded-2xl bg-amber-50 px-5 py-3 text-xs leading-relaxed text-amber-800">
-        ⚠️ {pick(lang as Lang, companiesData.disclaimer as L10n)}
+        {pick(lang as Lang, companiesData.disclaimer as L10n)}
       </p>
     </div>
   )

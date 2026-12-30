@@ -22,19 +22,19 @@ export default function MixPie({ point, className = 'h-80 w-full' }: { point: Se
           return `<b>${p.name}</b><br/>${twhToHuman(p.value, lang)}（${p.percent.toFixed(1)}%）`
         },
       },
-      legend: { bottom: 0, type: 'scroll', itemWidth: 12, itemHeight: 12, textStyle: { fontSize: 11, color: '#57534e' } },
+      legend: { bottom: 0, type: 'scroll', itemWidth: 12, itemHeight: 12, textStyle: { fontSize: 11, color: '#594934' } },
       series: [
         {
           type: 'pie',
           radius: ['42%', '68%'],
           center: ['50%', '44%'],
           avoidLabelOverlap: true,
-          itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 4 },
+          itemStyle: { borderColor: '#fdf7e9', borderWidth: 2, borderRadius: 4 },
           label: {
             show: true,
             formatter: (p) => ((p.percent ?? 0) >= 4 ? `${p.name}\n${(p.percent ?? 0).toFixed(0)}%` : ''),
             fontSize: 11,
-            color: '#44403c',
+            color: '#463828',
             lineHeight: 14,
           },
           labelLine: { length: 8, length2: 6 },
@@ -53,8 +53,8 @@ export default function MixPie({ point, className = 'h-80 w-full' }: { point: Se
           text: `${twhToHuman(total, lang)}`,
           textAlign: 'center',
           fontSize: 13,
-          fontWeight: 'bold',
-          fill: '#292524',
+          fontWeight: 'bold', fontFamily: "Iansui, 'PingFang TC', sans-serif",
+          fill: '#2b2118',
         },
       },
     }
